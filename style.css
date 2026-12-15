@@ -925,3 +925,35 @@ td .dsubt{display:block}
 @media (min-width:641px) and (max-width:1180px){
  .gn{left:auto;right:12px;width:400px;border-radius:0 0 12px 12px}
 }
+/* 12-15 本人「ちょっとスマホ版の見栄え、全頁、丁寧に見てチェックして～」「文字の見え方とか、変なばらつきとか、調整できるところは調整して。任せるから」（HP台帳 367）＝幅 640px 以下だけ
+   ①本文の行の右端のでこぼこ＝文節で折る指定（word-break:auto-phrase）が狭い幅で行を早く折っていた（「男／性同性愛者」のような誤った切れ目も出ていた）→ 本文は普通の折り返しに。行末に1字だけ落ちるのを防ぐ text-wrap:pretty はそのまま
+   ②見出しが2行になったときの行の間が広い → 詰める。見出しは文節で折る（「民間／保険」で切れないように）
+   ③研究参加者の頁の表が右で切れていた（表の最小の幅 520px）→ 画面の幅に収める。項目の列は1行のまま
+   ④KAKEN・武庫川女子大学のリンクの箱＝字が細い列に押し込まれていた → 札を上・文を下に
+   ⑤研究プロジェクトの詳しい枠＝内側の余白を少し詰め、文の幅を広げる
+   ⑥フッターのリンクが途中で折れていた（「研究に関する／情報公開」）→ リンクは1かたまり
+   ⑦短い見出しのような行（お知らせの見出し・トップのカードの説明・メンバーの所属）は、これまでどおり語の区切りで折る（①で「臨床教／育学専攻」「アンダーライテ／ィング」と割れたため）
+   ⑧連絡先のアドレス・番地・郵便番号は1かたまり（頁の作りの側で nw を付けた）
+   ⑨行の頭に「ー」や小さい字が来ないように（line-break:strict）・表の中も最後の行に1字だけ落ちないように
+   ⑩研究説明書の連絡先の表の字下げ（3字）を、狭い幅では1字に
+   ⑪研究参加者の頁の一番上の表（課題名など）は語の区切りで折り、行の長さをそろえる（「研究」だけ1行に落ちていた） */
+@media (max-width:640px){
+ p,li,dd,blockquote{word-break:normal}
+ .news li a,.aff li{word-break:auto-phrase}
+ h1,h2,h3,h4{line-height:1.45}
+ .sec h2,.pjh h3,.pj h4,.gh,.def b,.doc h4{word-break:auto-phrase;text-wrap:balance}
+ table{min-width:0}
+ th,td{padding:8px 10px}
+ .doc table.ct th,.doc table.ct td{padding:6px 8px}
+ .pjd .kb{display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:4px;width:100%}
+ .pjd .kb b{justify-self:start}
+ .pjd .kb span{grid-column:1}
+ .pjd .kb i{grid-column:2;grid-row:1 / span 2;align-self:center}
+ .pj{padding:16px 14px}
+ .pj .pjd{padding:12px 12px}
+ .ft .fl a,.ft .lim a{white-space:nowrap}
+ p,li,dd,td,blockquote{line-break:strict}
+ td{text-wrap:pretty}
+ .doc table.ct .ctind{padding-left:1em}
+ .sth3+.tw td{word-break:auto-phrase;text-wrap:balance}
+}
