@@ -910,3 +910,18 @@ td .dsubt{display:block}
 /* トップの「お知らせの一覧へ →」は紺の字と矢印だけ（HP台帳 356・2026-12-15） */
 .more.txt a{display:inline;padding:0;background:none;box-shadow:none;border-radius:0;color:var(--navy) !important;font-weight:600;font-size:14px}
 .more.txt a:hover{background:none;color:var(--teal) !important;text-decoration:underline !important}
+/* 12-15 本人「スマホ版さぁ、ハンバーガーメニューおしたときのデザイン、なんとかならんやろかぁ～？」（HP台帳 366）＝開いたメニューの並びをそろえる
+   ・ボタンの幅を全部そろえて、字は左寄せ・右に「›」
+   ・研究の4つは、枠でくくったまま中を同じ幅に
+   ・English は右下に小さく
+   ・幅の広い画面（タブレット）では、右に寄せた幅 400px の箱にする（横に長い帯にしない） */
+@media (max-width:1180px){
+ .gn{align-items:stretch;gap:6px;padding:12px 20px 18px;max-height:calc(100vh - 90px);overflow-y:auto}
+ .gn > a:not(.lang),.gn .ngA a{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:12px 14px;font-size:15px;border-radius:8px}
+ .gn > a:not(.lang)::after,.gn .ngA a::after{content:"\203A";font-size:20px;line-height:1;opacity:.45;margin-left:12px}
+ .gn .ngA{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;margin:2px 0;border-radius:10px}
+ .gn a.lang{align-self:flex-end;margin:6px 4px 0;padding:6px 2px;font-size:14px}
+}
+@media (min-width:641px) and (max-width:1180px){
+ .gn{left:auto;right:12px;width:400px;border-radius:0 0 12px 12px}
+}
