@@ -1,0 +1,909 @@
+/* インクルーシブ保険学研究室 試作2（2026-12-13）。外部の読み込みは無し */
+:root{--navy:#12355b;--teal:#1c8c8c;--light:#f4f7fb;--ink:#1e2a36;--muted:#5b6b7b;--line:#dfe6ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Yu Gothic","YuGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--ink);line-height:1.85;background:#fff;-webkit-text-size-adjust:100%}
+a{color:#1a5a9a}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+.draft{background:#fff6d8;border-bottom:1px solid #ead08a;font-size:12.5px;text-align:center;padding:5px 12px}
+/* ヘッダー */
+.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);box-shadow:0 1px 0 var(--line),0 4px 14px rgba(18,53,91,.06)}
+.hd .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
+.brand b{display:block;font-size:17px;letter-spacing:.04em;white-space:nowrap}
+.brand small{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.08em}
+.gn{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:2px 13px;font-size:13.5px;white-space:nowrap}
+.gn a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.gn a:hover,.gn a.cur{color:var(--navy);border-bottom-color:var(--teal)}
+#nt{display:none}
+.burger{display:none;cursor:pointer;width:40px;height:40px;position:relative}
+.burger i{position:absolute;left:9px;right:9px;height:2px;background:var(--navy);border-radius:2px;transition:.2s}
+.burger i:nth-child(1){top:13px}.burger i:nth-child(2){top:19px}.burger i:nth-child(3){top:25px}
+/* ヒーロー（3枚が入れ替わる） */
+.hero{position:relative;height:360px;overflow:hidden;color:#fff}
+.slides,.sl{position:absolute;inset:0}
+.sl{display:flex;align-items:center;opacity:0;animation:fade 18s infinite linear}
+.sl.s1{background:radial-gradient(circle at 85% 30%,rgba(127,209,199,.35) 0,transparent 40%),radial-gradient(circle at 15% 80%,rgba(255,255,255,.12) 0,transparent 35%),linear-gradient(120deg,#0f2d4d,#1c6e8c)}
+.sl.s2{background:radial-gradient(circle at 20% 25%,rgba(255,255,255,.15) 0,transparent 38%),linear-gradient(120deg,#163f66,#1f8a70);animation-delay:-12s}
+.sl.s3{background:radial-gradient(circle at 80% 75%,rgba(255,255,255,.14) 0,transparent 38%),linear-gradient(120deg,#2b2a5e,#12355b);animation-delay:-6s}
+@keyframes fade{0%{opacity:1}28%{opacity:1}33%{opacity:0}95%{opacity:0}100%{opacity:1}}
+.hero .h1{font-size:34px;line-height:1.5;font-weight:700;margin:0 0 10px;letter-spacing:.04em;text-shadow:0 2px 12px rgba(0,0,0,.2)}
+.hero .h2{font-size:15px;letter-spacing:.3em;margin:0;opacity:.85;text-transform:uppercase}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:60px}
+/* 区分 */
+.sec{padding:44px 0 30px}
+.sec.alt{background:var(--light);box-shadow:0 0 0 100vmax var(--light);clip-path:inset(0 -100vmax)}
+.sec h2{font-size:24px;margin:0 0 18px;color:var(--navy);letter-spacing:.06em}
+.sec h2 small{display:block;font-size:12px;color:var(--teal);letter-spacing:.28em;text-transform:uppercase;font-weight:600}
+.gh{font-size:16px;color:var(--navy);margin:26px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.lead{color:var(--muted)}
+.more{text-align:right;margin:10px 0 0}
+.more a{text-decoration:none;font-weight:600}
+.note{font-size:13px;color:var(--muted)}
+.sub{color:var(--muted);margin-top:-8px}
+/* お知らせ */
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:130px auto 1fr;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid var(--line)}
+.news a{text-decoration:none;color:var(--ink)}
+.news .tag{justify-self:start}
+.news a:hover{color:#1a5a9a;text-decoration:underline}
+.date{color:var(--muted);font-size:13.5px;white-space:nowrap}
+.tag{display:inline-block;font-size:11.5px;line-height:1.9;padding:0 9px;border-radius:999px;background:#e5eef8;color:#1a4f8b;white-space:nowrap;margin-right:6px}
+.tag.plan{background:#fff1cf;color:#8a5a00}
+.tag.info{background:#dff3ea;color:#1e6b4a}
+/* 研究マップ */
+.map{width:100%;height:auto;display:block;margin:8px auto 0;max-width:900px}
+.map .mc{fill:#fff;font-size:22px;font-weight:700;text-anchor:middle}
+.map .mce{fill:#bfe4df;font-size:12px;text-anchor:middle;letter-spacing:.08em}
+.map .ml{font-size:15px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.map .ms{font-size:12px;fill:var(--muted);text-anchor:middle}
+.map .node{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.map a:hover .node{transform:scale(1.06)}
+.map .past .ml{fill:#7f8c8d}
+/* カード */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pc{display:block;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c,#12355b);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);box-shadow:0 2px 10px rgba(18,53,91,.05);transition:.2s}
+a.pc:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(18,53,91,.12)}
+.pc .pi{color:var(--c);display:block}
+.pc .pst{display:inline-block;font-size:11.5px;color:var(--c);font-weight:700;letter-spacing:.06em;margin-top:6px}
+.pc b{display:block;font-size:16px;line-height:1.5;margin-top:2px}
+.pc .pl{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.pc.past{background:#f7f8f9}
+.pc.t{border-top-color:var(--teal)}
+/* プロジェクトの頁 */
+.pj{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:18px 20px;margin:16px 0;background:#fff;scroll-margin-top:90px}
+.pjh{display:flex;align-items:center;gap:14px}
+.pjh .pi{color:var(--c);display:flex;width:62px;height:62px;border-radius:50%;background:color-mix(in srgb,var(--c) 10%,#fff);align-items:center;justify-content:center;flex:none}
+.pjh h3{margin:0;font-size:19px;color:var(--navy)}
+.pst{font-size:12px;color:var(--c);font-weight:700;letter-spacing:.06em}
+.pj h4{font-size:14.5px;margin:16px 0 6px;color:var(--navy)}
+.box{background:var(--light);border-radius:8px;padding:12px 14px;margin:10px 0;font-size:14.5px}
+.pap{padding-left:20px}.pap li{margin:6px 0}
+.talks{list-style:none;padding:0;margin:0}
+.talks li{display:grid;grid-template-columns:128px 1fr auto;gap:2px 14px;padding:10px 2px;border-bottom:1px dashed var(--line);font-size:14.5px}
+.talks .ti{grid-column:2}.talks .ve{grid-column:2;font-size:13px;color:var(--muted)}
+.talks .date{grid-row:1/3}
+.talks .rm{grid-column:3;grid-row:1/3;align-self:center}
+.talks .chip{grid-column:2;justify-self:start}
+.rm{font-size:12.5px;white-space:nowrap;text-decoration:none}
+.chip{display:inline-block;font-size:11px;padding:0 8px;border-radius:4px;color:#fff;background:#7f8c8d;margin-bottom:2px}
+.chip.p{background:#2b6cb0}.chip.k{background:#7b4fb3}.chip.x{background:#95a5a6}
+/* メンバー */
+.mem{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.nm{font-size:22px;color:var(--navy);letter-spacing:.1em}
+.kana{display:block;font-size:13px;color:var(--muted)}
+.prof{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:start}
+.ph{width:100%;object-fit:cover;aspect-ratio:3/4;border-radius:10px;box-shadow:0 6px 18px rgba(18,53,91,.15);background:linear-gradient(160deg,#e6edf5,#cfdbe8);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);text-align:center;font-size:14px;padding:10px}
+/* 情報公開 */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--light);color:var(--navy);white-space:nowrap}
+.status{background:#e6f5ee;border:1px solid #b5dfc9;border-radius:8px;padding:12px 16px;margin:6px 0 18px}
+.toc{columns:2;font-size:14px;background:var(--light);border-radius:8px;padding:12px 12px 12px 34px}
+.doc{border-left:3px solid var(--line);padding-left:16px}
+.doc h4{color:var(--navy);margin:18px 0 4px;scroll-margin-top:90px}
+.todo{display:inline-block;background:#fff1a8;color:#6b5500;font-size:11.5px;line-height:1.6;padding:0 6px;border-radius:4px;margin-left:4px}
+/* フッター */
+.ft{background:var(--navy);color:#dbe6f2;margin-top:40px;padding:30px 0 40px;font-size:13.5px}
+.ft a{color:#bfe4df}
+.fb{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fb b{color:#fff}
+.ft .small{font-size:12px;opacity:.8}
+/* スマホ */
+@media (max-width:1180px){
+ .burger{display:block}
+ .gn{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:0;padding:6px 20px 14px;box-shadow:0 10px 20px rgba(18,53,91,.12)}
+ .gn a{padding:11px 2px;border-bottom:1px solid var(--line);font-size:15px}
+ #nt:checked~.gn{display:flex}
+ #nt:checked+.burger i:nth-child(1){top:19px;transform:rotate(45deg)}
+ #nt:checked+.burger i:nth-child(2){opacity:0}
+ #nt:checked+.burger i:nth-child(3){top:19px;transform:rotate(-45deg)}
+ .hd .in{position:relative}
+}
+@media (max-width:640px){
+ .hero{height:270px}
+ .hero .h1{font-size:22px}
+ .hero .h2{font-size:12px}
+ .sec{padding:32px 0 22px}
+ .sec h2{font-size:20px}
+ .news li{grid-template-columns:1fr;gap:2px}
+ .talks li{grid-template-columns:1fr}
+ .talks .date,.talks .ti,.talks .ve,.talks .rm,.talks .chip{grid-column:1;grid-row:auto}
+ .prof{grid-template-columns:1fr}
+ .ph{max-width:220px}
+ .toc{columns:1}
+ .brand b{font-size:15px}
+}
+
+/* 研究マップ（スマホは図標の並びにする） */
+.map-sp{display:none}
+@media (max-width:640px){
+ .map{display:none}
+ .map-sp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+ .map-sp a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:#fff;border:2px solid var(--c);border-radius:12px;padding:12px 8px;text-decoration:none;color:var(--ink)}
+ .map-sp a.ms-k{border-style:dashed}
+ .map-sp a.ms-x{background:#f2f4f6;border-color:#b5bec7;color:#6b7680}
+ .map-sp span{color:var(--c)}
+ .map-sp b{font-size:13.5px;line-height:1.45}
+ .map-sp small{font-size:11.5px;color:var(--muted)}
+}
+
+/* メンバーの写真 */
+img.ph{padding:0;background:none;display:block;max-width:220px}
+
+/* 研究マップ（柱3つ＋右の研究協力・共同研究） 2026-12-13 気づき5 */
+.rmap{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:center}
+.rmap .map{max-width:640px}
+.rmap-side{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 2px 10px rgba(18,53,91,.05)}
+.rmap-side h3{margin:0 0 10px;font-size:16px;color:var(--navy);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.rmap-side .si{display:flex;gap:12px;align-items:center;padding:10px 6px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.rmap-side .si:hover{background:var(--light)}
+.rmap-side .sic{flex:none;width:48px;height:48px;border-radius:50%;border:2px dashed var(--c);display:flex;align-items:center;justify-content:center;color:var(--c);background:#fff}
+.rmap-side b{display:block;font-size:14.5px;line-height:1.5}
+.rmap-side small{display:block;font-size:12.5px;color:var(--muted);line-height:1.5}
+.olist{list-style:none;padding:0;margin:0}
+.olist li{padding:10px 2px;border-bottom:1px dashed var(--line)}
+.olist .date{display:inline-block;min-width:130px}
+@media (max-width:900px){ .rmap{grid-template-columns:1fr} }
+@media (max-width:640px){ .map-sp{grid-template-columns:1fr} .map-sp a{flex-direction:row;text-align:left;gap:10px} }
+
+/* 所属（メールの署名と同じ書き方） */
+.aff{list-style:none;padding:0;margin:12px 0 10px}
+.aff li{padding:4px 0 4px 14px;border-left:3px solid var(--teal);margin:6px 0;font-size:14.5px}
+
+/* 実績：年別とプロジェクト別の切り替え（気づき12） */
+.tabs>input{position:absolute;opacity:0;pointer-events:none}
+.tabs>label{display:inline-block;padding:8px 18px;margin:0 6px 0 0;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:var(--light);color:var(--muted);cursor:pointer;font-size:14px}
+.tabs>input:checked+label{background:#fff;color:var(--navy);font-weight:700;border-color:var(--teal);box-shadow:inset 0 3px 0 var(--teal)}
+.tp{display:none;border-top:1px solid var(--line);padding-top:6px}
+#achv1:checked~.tp1,#achv2:checked~.tp2{display:block}
+.pgrp{border-left:5px solid var(--c);padding:2px 0 6px 14px;margin:18px 0}
+.gh2{display:flex;align-items:center;gap:8px;font-size:16.5px;color:var(--navy);margin:6px 0 4px}
+.gh2 span{color:var(--c);display:flex}
+
+/* 実績の区分の見出し（気づき13） */
+.gh.cat{display:flex;align-items:center;gap:8px;margin-top:30px}
+.gh.cat span{color:var(--teal);display:flex}
+.pap .chip{vertical-align:middle;margin-right:6px}
+
+/* リンクの形（気づき15）：このサイトの中へはボタン、外（researchmap など）へは文字のリンク */
+.more a,a.btn{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--navy);color:#fff !important;text-decoration:none !important;font-weight:600;font-size:13.5px;box-shadow:0 2px 8px rgba(18,53,91,.15);transition:.2s}
+.more a:hover,a.btn:hover{background:var(--teal)}
+a.rm,.olist a,.links a{background:none;color:#1a5a9a;text-decoration:underline;font-weight:400}
+/* サイトマップ */
+.sm{list-style:none;padding:0}.sm>li{margin:10px 0}.sm ul{margin:6px 0 0 22px}
+/* 下の帯の学校の枠（気づき17） */
+.banners{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.bn{display:flex;align-items:center;justify-content:center;text-align:center;min-width:180px;min-height:56px;padding:8px 14px;border:1px solid rgba(255,255,255,.4);border-radius:8px;color:#fff !important;text-decoration:none;font-size:13px;line-height:1.5;background:rgba(255,255,255,.06)}
+.bn:hover{background:rgba(255,255,255,.14)}
+
+/* 研究マップの組み替え（輪＝保険包摂→金融包摂→金融ケイパビリティ／FSW は手法）と右の枠を控えめに（12-13 夕） */
+.rmap{grid-template-columns:2.4fr 1fr;gap:20px}
+.rmap .map{max-width:720px}
+.map .ring{font-size:14px;fill:#4f6f8f;text-anchor:middle;font-weight:700;letter-spacing:.06em}
+.map .hand{font-size:13px;fill:#1C8C8C;font-weight:700}
+.rmap-side{background:transparent;border:none;box-shadow:none;padding:4px 0;border-left:2px solid var(--line);padding-left:14px}
+.rmap-side h3{font-size:13px;color:var(--muted);border:none;margin-bottom:4px;padding:0}
+.rmap-side .si{padding:6px 4px;gap:8px}
+.rmap-side .sic{width:34px;height:34px;border-width:1.5px}
+.rmap-side b{font-size:13px;font-weight:600;color:#3a4a5a}
+.rmap-side small{font-size:11.5px}
+.sp-ring{grid-column:1/-1;text-align:center;font-weight:700;color:#4f6f8f;margin:0 0 4px}
+/* ラボ概要の概念図 */
+.concept{width:100%;height:auto;max-width:900px;display:block;margin:10px auto}
+.concept .cn{font-size:17px;font-weight:700;fill:#1e2a36;text-anchor:middle}
+.concept .cs{font-size:12px;fill:#5b6b7b;text-anchor:middle}
+.concept .cw{font-size:18px;font-weight:700;fill:#fff;text-anchor:middle}
+.concept .cw2{font-size:12px;fill:#dff3f1;text-anchor:middle}
+.concept .ring{font-size:14px;fill:#4f6f8f;text-anchor:middle;font-weight:700}
+.concept .mc{fill:#fff;font-size:20px;font-weight:700;text-anchor:middle}
+.concept .mce{fill:#bfe4df;font-size:11px;text-anchor:middle}
+
+/* トップのラボ概要：インクルーシブ保険と保険包摂の説明（気づき20） */
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 6px}
+.def{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:16px 18px}
+.def.ins{border-top-color:var(--navy)}
+.def small{display:block;font-size:11.5px;color:var(--teal);letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.def b{display:block;font-size:19px;color:var(--navy);margin:2px 0 6px}
+.def blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid var(--teal);background:var(--light);font-style:italic;font-size:14px;color:#33475b}
+.def .src{font-size:12px;color:var(--muted);margin:6px 0 0}
+.def .next{font-weight:700;color:#4f6f8f;letter-spacing:.04em}
+@media(max-width:760px){.defs{grid-template-columns:1fr}}
+
+/* プロジェクトの色にトップの帯をそろえる（12-13。FSW＝ティールは本人が決定） */
+.sl.s1{background:radial-gradient(circle at 85% 30%,rgba(127,209,199,.35) 0,transparent 40%),linear-gradient(120deg,#0f2d4d,#1c6e8c)}
+.sl.s2{background:radial-gradient(circle at 20% 25%,rgba(127,168,234,.25) 0,transparent 38%),linear-gradient(120deg,#1B3F8B,#0F5C66)}
+.sl.s3{background:radial-gradient(circle at 80% 75%,rgba(143,211,245,.30) 0,transparent 38%),linear-gradient(120deg,#0b4a73,#1f8fc9)}
+.chip.p{background:#2F6FD0}
+
+/* 実務と教育の4つの枠（気づき23・25） */
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:12px 0 8px}
+.area{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:14px 16px}
+.area small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:700}
+.area b{display:block;font-size:17px;color:var(--navy);margin:2px 0 6px}
+.area ul{margin:0 0 8px;padding-left:1.1em;font-size:13.5px}
+.area .ln{font-size:13px;color:#33475b;margin:0;border-top:1px dashed var(--line);padding-top:6px}
+.area .ln span{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em}
+ul.past{list-style:none;padding:0;margin:8px 0}
+ul.past li{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.past li b{color:var(--navy)}
+@media(max-width:1100px){.areas{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.areas{grid-template-columns:1fr} ul.past li{grid-template-columns:1fr;gap:2px}}
+
+/* めざす先と2つの道（気づき27） */
+.map .hand.ins{fill:#2F6FD0}
+.map .pill{font-size:15px;font-weight:700;fill:#1B3F8B;text-anchor:middle}
+.goal{background:#12355b;color:#fff;border-radius:12px;padding:18px 22px;margin:16px 0 4px}
+.goal small{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#7FD1C7;font-weight:700}
+.goal b{display:block;font-size:21px;margin:2px 0 6px}
+.goal p{margin:6px 0}
+.goal .next{font-weight:700;color:#cfe3f5;letter-spacing:.04em}
+.goal .src .todo{color:#1e2a36}
+p.two{text-align:center;color:#4f6f8f;font-weight:700;letter-spacing:.1em;margin:8px 0 0;font-size:14px}
+.defs .def{border-top-color:var(--c)}
+.defs .def small{color:var(--c);letter-spacing:.12em}
+
+/* 研究参加・共同研究・その他を3つの箱で1列（気づき28）＝上の「進行中」と同じ並び方（.cards のまま） */
+
+/* トップのスライド＝仕組み→実現←実行力の流れ（気づき29） */
+.hero{height:420px}
+.sl .in{padding-bottom:70px}
+.hero .k{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;margin:0 0 10px;padding:3px 12px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px}
+.hero .h3{font-size:15px;margin:4px 0 0;opacity:.92}
+.sl.s1{background:radial-gradient(circle at 85% 30%,rgba(127,168,234,.30) 0,transparent 40%),linear-gradient(120deg,#1B3F8B,#2F6FD0)}
+.sl.s2{background:radial-gradient(circle at 20% 25%,rgba(127,209,199,.22) 0,transparent 38%),linear-gradient(120deg,#0b2440,#12355B 60%,#1c4f7a)}
+.sl.s3{background:radial-gradient(circle at 80% 75%,rgba(127,209,199,.35) 0,transparent 38%),linear-gradient(120deg,#0F5C66,#1C8C8C)}
+.flow{position:absolute;left:0;right:0;bottom:62px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:0 16px;z-index:2}
+.flow span{display:inline-flex;flex-direction:column;align-items:center;color:#fff;font-weight:700;font-size:14px;padding:5px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.55);background:rgba(0,0,0,.12);opacity:.6;animation:hl 18s infinite linear}
+.flow span small{font-size:10.5px;font-weight:400;letter-spacing:.06em;opacity:.95}
+.flow i{font-style:normal;color:#fff;font-size:12.5px;opacity:.85}
+.flow .f2{animation-delay:-12s}.flow .f3{animation-delay:-6s}
+@keyframes hl{0%{opacity:1;background:rgba(255,255,255,.22)}28%{opacity:1;background:rgba(255,255,255,.22)}33%{opacity:.6;background:rgba(0,0,0,.12)}95%{opacity:.6;background:rgba(0,0,0,.12)}100%{opacity:1;background:rgba(255,255,255,.22)}}
+@media(max-width:640px){
+ .hero{height:360px}
+ .sl .in{padding-bottom:96px}
+ .hero .h3{font-size:12px}
+ .hero .k{font-size:11px}
+ .flow{bottom:48px;gap:4px}
+ .flow span{font-size:11.5px;padding:3px 8px}
+ .flow span small{font-size:9px}
+ .flow i{font-size:10.5px}
+}
+
+.sl .in{width:100%;box-sizing:border-box}
+.flow i em{font-style:normal}.flow i u{display:none;text-decoration:none}
+@media(max-width:640px){
+ .hero .h2{display:none}
+ .flow{flex-wrap:nowrap;bottom:52px}
+ .flow span small{display:none}
+ .flow span{font-size:12px;padding:4px 9px}
+ .flow i em{display:none}.flow i u{display:inline;font-size:14px;font-weight:700}
+ .sl .in{padding-bottom:70px}
+}
+
+/* スライドの1行目（題）と2行目（題の説明）を分ける（気づき32） */
+.hero .h1{font-size:40px;line-height:1.35;margin:0 0 8px}
+.hero .d{font-size:20px;font-weight:500;line-height:1.6;margin:0 0 10px;opacity:.9;letter-spacing:.04em;padding-left:14px;border-left:3px solid rgba(255,255,255,.6)}
+@media(max-width:640px){
+ .hero .h1{font-size:26px}
+ .hero .d{font-size:14px;padding-left:10px}
+}
+
+/* 流れの帯を文に（気づき33）：インクルーシブ保険という仕組みで保険包摂を実現するために FSW を日本にも */
+.flow .br{display:none}
+.flow span{font-size:15px;padding:6px 16px}
+.flow i{font-size:14px;font-weight:700;opacity:.92}
+@media(max-width:640px){
+ .hero{height:390px}
+ .sl .in{padding-bottom:110px}
+ .flow{flex-wrap:wrap;row-gap:6px;bottom:46px}
+ .flow .br{display:block;flex-basis:100%;height:0}
+ .flow span{font-size:12.5px;padding:3px 10px}
+ .flow i{font-size:12px}
+}
+
+/* 右の枠は上下のまん中ではなく、枠の下付き（右下）に（気づき35） */
+.rmap-side{align-self:end;margin-bottom:28px}
+@media (max-width:900px){ .rmap-side{align-self:auto;margin-bottom:0} }
+
+/* ヘッダーのデザイン（気づき36。ロゴ 2-1） */
+.hd{background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(6px);box-shadow:0 1px 0 var(--line),0 6px 18px rgba(18,53,91,.07)}
+.hd::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#2F6FD0 0%,#2EA3DE 45%,#1C8C8C 100%)}
+.hd .in{min-height:74px;gap:18px}
+.brand{gap:12px}
+.brand .logo{flex:none;filter:drop-shadow(0 2px 4px rgba(18,53,91,.18))}
+.brand b{font-size:18px;letter-spacing:.06em;line-height:1.3}
+.brand small{font-size:10.5px;color:var(--teal);letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.gn{gap:2px;font-size:13px;align-items:center}
+.gn a{padding:7px 8px;border:none;border-radius:999px;color:#33475b;transition:background .15s,color .15s}
+.gn a:hover{background:#eaf2f8;color:var(--navy)}
+.gn a.cur{background:var(--navy);color:#fff}
+.gn a.cta{border:1.5px solid var(--navy);color:var(--navy);padding:6px 12px;margin-left:6px}
+.gn a.cta:hover{background:var(--navy);color:#fff}
+.gn a.cta.cur{color:#fff}
+.gn a.lang{font-size:11.5px;letter-spacing:.08em;color:var(--teal);border:1.5px solid var(--teal);padding:5px 10px}
+.gn a.lang:hover,.gn a.lang.cur{background:var(--teal);color:#fff}
+.ft .fb .logo{flex:none}
+@media (max-width:1180px){
+ .gn{padding:8px 20px 16px;gap:4px}
+ .gn a{border-radius:8px;padding:11px 12px;border-bottom:none;font-size:15px}
+ .gn a.cta,.gn a.lang{margin:4px 0 0;text-align:center;font-size:14px}
+}
+@media (max-width:640px){
+ .hd .in{min-height:64px}
+ .brand .logo{width:40px;height:40px}
+ .brand b{font-size:15.5px}
+ .brand small{font-size:9.5px}
+}
+.hd .in{max-width:1180px;gap:14px}
+.gn a{padding:7px 7px}
+.gn a.cta{padding:6px 11px;margin-left:4px}
+.gn a.lang{padding:5px 9px}
+.ft .copy{font-size:12px;letter-spacing:.06em;opacity:.8;margin:6px 0 0}
+
+/* 在学と出講先（非常勤）に分ける（気づき38） */
+.banners{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start}
+.banners .bg small{display:block;font-size:11px;letter-spacing:.14em;color:#9fd8d0;margin:0 0 6px;font-weight:700}
+.banners .bl{display:flex;flex-wrap:wrap;gap:10px}
+.affg small{display:block;font-size:11px;letter-spacing:.14em;color:var(--teal);font-weight:700;margin:10px 0 2px}
+.affg .aff{margin:0}
+/* ロゴは囲まずに背景の色のまま（気づき39） */
+.brand .logo{filter:none}
+@media (max-width:640px){ .brand .logo{width:34px;height:37px} }
+
+/* FSW の全体は金融包摂（気づき41） */
+.map .hand.fsw{text-anchor:middle;font-size:12.5px;font-weight:600}
+.hero .h2+.h3{margin-top:12px}
+
+/* 流れの帯の枠を押すとそのスライドへ（気づき43） */
+.flow [data-go]{cursor:pointer;transition:transform .15s}
+.flow [data-go]:hover{transform:translateY(-2px);border-color:#fff}
+.flow [data-go]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* スライドの背景の模様＝堅い数学の線と、包み込むやわらかさ（気づき44） */
+.sl .deco{position:absolute;top:0;right:0;width:64%;height:100%;pointer-events:none}
+.sl .in{position:relative;z-index:1}
+.deco .spin{animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.deco .spin{animation:none}}
+@media(max-width:640px){.sl .deco{width:100%;opacity:.5}}
+
+/* 模様の入れ替えと動き（気づき46）：1＝ICA のような明るいスカイブルー・2＝網に動き・3＝丸くやさしい輪 */
+.sl.s1{background:radial-gradient(circle at 80% 20%,rgba(191,230,250,.45) 0,transparent 45%),linear-gradient(120deg,#0E5A8A 0%,#1E86C8 55%,#4FB6E8 100%)}
+.deco .sway{animation:sway 16s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.deco .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.7);opacity:.85}100%{transform:scale(2.4);opacity:0}}
+.deco .join{opacity:0;animation:join 7s ease-in-out infinite}
+@keyframes join{0%{transform:translate(var(--dx),var(--dy));opacity:0}35%{opacity:.9}60%,100%{transform:translate(0,0);opacity:.85}}
+@media (prefers-reduced-motion:reduce){.deco .sway,.deco .pulse,.deco .join{animation:none}.deco .join{opacity:.8}}
+
+/* ラボの原点＝ほけんの未来を虹色に（気づき52） */
+.origin{margin:16px 0 6px;font-size:15px;color:#33475b}
+.origin span{display:inline-block;font-size:11px;letter-spacing:.14em;color:#fff;background:var(--navy);border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:2px}
+.origin b{color:var(--navy);padding-bottom:3px;background:linear-gradient(90deg,#e40303,#ff8c00,#ffed00,#008026,#24408e,#732982) left bottom/100% 3px no-repeat}
+
+/* 担当授業の組み直し（気づき53）：枠の図標・学校別の一覧・学生への注意 */
+.area .aic{display:flex;gap:6px;margin:0 0 10px}
+.area .aic a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--pc);color:var(--pc);background:#fff;transition:transform .15s}
+.area .aic a:hover{transform:translateY(-2px)}
+.pc.t ul.cl{margin:6px 0 0;padding-left:1.1em;font-size:14px;color:#33475b}
+.pc.t ul.cl li{margin:3px 0}
+p.stu{background:#fff8e1;border-left:4px solid #e0b100;padding:8px 12px;border-radius:6px;font-size:14px}
+p.stu b{color:#7a5a00}
+.area ul{font-size:13px;letter-spacing:0}
+.area ul li{white-space:nowrap}
+.pc.t .yr{white-space:nowrap;color:var(--muted);font-size:13px}
+
+/* メンバーの写真＝元の写真（ICA の会場の背景のまま。気づき56） */
+.ph{object-position:50% 18%}
+.ph{object-position:50% 50%}
+
+/* 管理の頁（気づき64） */
+.ft a.adm{opacity:.55;font-size:12px}
+.ft a.adm:hover{opacity:1}
+iframe.admf{width:100%;height:760px;border:1px solid var(--line);border-radius:10px;background:#fff}
+
+/* 閲覧者限定の3つの入り口（気づき70） */
+.ft .lim{font-size:12px;opacity:.85;margin:10px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.ft .lim svg{vertical-align:-2px}
+.ft .lim a{color:#cfe3f5}
+/* 12-14 保険包摂の説明を「ほけんの未来を虹色に」に（虹色の下線） */
+.rb{padding-bottom:5px;background:linear-gradient(90deg,#e40303,#ff8c00,#ffed00,#008026,#24408e,#732982) left bottom/100% 3px no-repeat}
+.goal .rbl{font-size:19px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px}
+/* 12-14 原点の行にビジョンも（ビジョンは虹の下線なし） */
+.origin b.v{background:none;padding-bottom:0}
+/* 12-14 虹色の下線はやめる（本人「虹色の下線はいらない」）。虹色は2枚目の飾りの線と〇にだけ淡く */
+.rb{background:none!important;padding-bottom:0!important}
+.origin b{background:none!important;padding-bottom:0!important}
+/* 12-14 帯をやめて丸3つ（自動で替わり、押せば選べる）。本人「●みたいなのが３つならんでて、くりっくしたら選べる」 */
+.dots{position:absolute;left:0;right:0;bottom:56px;display:flex;justify-content:center;gap:4px;z-index:2}
+.dots .dt{box-sizing:content-box;width:12px;height:12px;padding:0;border:7px solid transparent;border-radius:50%;background-clip:padding-box;background-color:rgba(255,255,255,0);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9);cursor:pointer;animation:dot 18s infinite linear}
+.dots .f2{animation-delay:-12s}.dots .f3{animation-delay:-6s}
+@keyframes dot{0%{background-color:#fff}28%{background-color:#fff}33%{background-color:rgba(255,255,255,0)}95%{background-color:rgba(255,255,255,0)}100%{background-color:#fff}}
+.dots .dt:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+@media(max-width:640px){.dots{bottom:40px}}
+/* 12-14 2枚目の真ん中の丸を8色に移り変わらせる（本人「このまるをグラデーションで色が8色に代わるように」）。8色＝トランスのピンク・水色＋虹6色 */
+.deco .hub{fill:#7FD1C7;animation:hub8f 16s linear infinite}
+.deco .hubs{stroke:#7FD1C7;animation:hub8s 16s linear infinite}
+@keyframes hub8f{0%{fill:#F5A9B8}12.5%{fill:#5BCEFA}25%{fill:#e40303}37.5%{fill:#ff8c00}50%{fill:#ffed00}62.5%{fill:#008026}75%{fill:#24408e}87.5%{fill:#732982}100%{fill:#F5A9B8}}
+@keyframes hub8s{0%{stroke:#F5A9B8}12.5%{stroke:#5BCEFA}25%{stroke:#e40303}37.5%{stroke:#ff8c00}50%{stroke:#ffed00}62.5%{stroke:#008026}75%{stroke:#24408e}87.5%{stroke:#732982}100%{stroke:#F5A9B8}}
+@media (prefers-reduced-motion:reduce){.deco .hub,.deco .hubs{animation:none}}
+/* 12-14 3枚目の点も8色に移り変わらせる（本人「この●もいろんな色に変わるように」）。点ごとに色をずらす */
+.deco .c8{animation:hub8f 16s linear infinite}
+@media (prefers-reduced-motion:reduce){.deco .c8{animation:none}}
+/* 12-14 2枚目の真ん中の丸を「もっと虹」に（本人「これはもっと虹でいいよ」）＝8色の扇をぼかして丸く切り、ゆっくり回す。広がる輪も8色 */
+.deco .hubspin{animation:spin 14s linear infinite}
+@media (prefers-reduced-motion:reduce){.deco .hubspin{animation:none}}
+/* 12-14 広がる輪は虹にしない（本人「ぽわ～んとひろがる円の線は、レインボーでなくていい」）＝元のティール */
+.deco .hubs{animation:none}
+/* 12-14 中心の点は赤のときだけ薄く（本人「赤だけが濃く見える」）。色は8色のまま、赤の間だけ不透明度を下げる */
+.deco .c8c{animation:hub8c 16s linear infinite}
+@keyframes hub8c{0%{fill:#F5A9B8;fill-opacity:.55}12.5%{fill:#5BCEFA;fill-opacity:.55}20%{fill-opacity:.4}25%{fill:#e40303;fill-opacity:.32}30%{fill-opacity:.4}37.5%{fill:#ff8c00;fill-opacity:.55}50%{fill:#ffed00;fill-opacity:.55}62.5%{fill:#008026;fill-opacity:.55}75%{fill:#24408e;fill-opacity:.55}87.5%{fill:#732982;fill-opacity:.55}100%{fill:#F5A9B8;fill-opacity:.55}}
+@media (prefers-reduced-motion:reduce){.deco .c8c{animation:none}}
+/* 12-14 スライドの題の字の間を気持ちだけ広げる（本人「すこし文字と文字の間隔をひろげて。ほんのすこし。きもちね」）.04em → .08em */
+.hero .h1{letter-spacing:.08em}
+/* 12-14 直し（本人「広げるのは2枚めだけ。なんなら3枚目はせばめてほしい」）＝1枚目は元の .04em・2枚目 .08em・3枚目 .01em */
+.sl.s1 .h1{letter-spacing:.04em}
+.sl.s2 .h1{letter-spacing:.08em}
+.sl.s3 .h1{letter-spacing:.01em}
+/* 12-14 直し2（本人「2枚目もう少しひろげて　3枚目もう少し狭めて　1枚目そのまま　つまり、3枚移り変わった時に、2枚目だけが空白がおおいから」）＝2枚目 .16em・3枚目 -.02em */
+.sl.s2 .h1{letter-spacing:.16em}
+.sl.s3 .h1{letter-spacing:-.02em}
+/* 12-14 直し3（本人「2枚目もうちょっとだけひろげて」）＝2枚目 .22em */
+.sl.s2 .h1{letter-spacing:.22em}
+/* 12-14 当事者（真ん中の虹の丸）へ届く●と、当事者から出ていく●（本人「真ん中の当事者にも届く●や　当事者から発せられる●もつくって　ただし当事者の周辺はグラデーション（中から外は薄くから濃く、外から当事者へは濃くからうすく消えながら届く）動く●は白でいい　あんまりたくさんの●が動かないように」）。白・4つ・8秒に1回ずつ、2秒ずらし＝同時に動くのは1〜2つ */
+.deco .inb{opacity:0;animation:inb 8s linear infinite}
+.deco .outb{opacity:0;animation:outb 8s linear infinite}
+@keyframes inb{0%{transform:translate(var(--dx),var(--dy));opacity:0}6%{opacity:.95}50%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:0}}
+@keyframes outb{0%{transform:translate(0,0);opacity:.05}44%{opacity:.9}50%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@media (prefers-reduced-motion:reduce){.deco .inb,.deco .outb{animation:none;opacity:0}}
+/* 12-14 ゆっくりに（本人「ちょっと動く●が多すぎるのと、早いかな。届くのも外に行くのもいろんな色にしよう。ゆっくり動かすことで各ページの表示時間をながくしてもいい」）
+   スライド＝30秒で1巡（1枚 約10秒）／行き来する点＝2つ・16秒周期・動くのは8秒ずつ交互（同時に動くのは1つ）・色は8色をゆっくり替える／近づく白い丸＝12秒周期・4秒ずらし */
+.sl{animation-duration:30s}.sl.s2{animation-delay:-20s}.sl.s3{animation-delay:-10s}
+.dots .dt{animation-duration:30s}.dots .f2{animation-delay:-20s}.dots .f3{animation-delay:-10s}
+.deco .inb{animation:inb 16s linear infinite,hub8f 64s linear infinite}
+.deco .outb{animation:outb 16s linear infinite,hub8f 64s linear infinite}
+.deco .join{animation-duration:12s}
+/* 12-14 3枚目の行き来の点（本人「外から中への●は出発する●のいろとおなじがいいかな　中から外は別に何色でもいい　ただ、動く●に赤はつかわないようにしてほしいかな。目がそこに行き過ぎる　これは3枚目だけのはなしね」）
+   届く点＝出発する網の点（右下・緑 #008026）と同じ色で固定／出ていく点＝赤を抜いた7色をゆっくり */
+.sl.s3 .deco .inb{animation:inb 16s linear infinite}
+.sl.s3 .deco .outb{animation:outb 16s linear infinite,hub7f 56s linear infinite}
+@keyframes hub7f{0%{fill:#F5A9B8}14.3%{fill:#5BCEFA}28.6%{fill:#ff8c00}42.9%{fill:#ffed00}57.1%{fill:#008026}71.4%{fill:#24408e}85.7%{fill:#732982}100%{fill:#F5A9B8}}
+/* 12-14 3枚目が出ている間に、届く点と出ていく点が1回ずつ見えるように（本人「中から外と、外から中が　1画面でそれぞれ一回は見れるようにして」）
+   スライド＝42秒で1巡（1枚 約14秒）。行き来の点を3枚目の出方に合わせる（押して飛んだときも合わせて動き直す）＝出てすぐ届く点（約5.5秒）→続けて出ていく点（約5.5秒） */
+.sl{animation-duration:42s}.sl.s2{animation-delay:-28s}.sl.s3{animation-delay:-14s}
+.dots .dt{animation-duration:42s}.dots .f2{animation-delay:-28s}.dots .f3{animation-delay:-14s}
+.sl.s3 .deco .inb{animation:inb42 42s linear infinite}
+.sl.s3 .deco .outb{animation:outb42 42s linear infinite,hub7f 56s linear infinite}
+@keyframes inb42{0%{transform:translate(var(--dx),var(--dy));opacity:0}1.2%{transform:translate(var(--dx),var(--dy));opacity:.95}14.3%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:0}}
+@keyframes outb42{0%{transform:translate(0,0);opacity:0}14.3%{transform:translate(0,0);opacity:.05}26%{opacity:.9}27.4%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes outb42{0%{transform:translate(0,0);opacity:0}13.8%{transform:translate(0,0);opacity:0}14.3%{transform:translate(0,0);opacity:.05}26%{opacity:.9}27.4%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+/* 12-14 全体を12/14の長さに（本人「ちょっといまの14秒はながいかな～12秒にして、全体の動きを12/14にして」「動きを少し早めるって意味ね」）
+   スライド 42→36秒（1枚 約12秒）・ほかの動きもすべて ×12/14 */
+.sl{animation-duration:36s}.sl.s2{animation-delay:-24s}.sl.s3{animation-delay:-12s}
+.dots .dt{animation-duration:36s}.dots .f2{animation-delay:-24s}.dots .f3{animation-delay:-12s}
+.sl.s3 .deco .inb{animation:inb42 36s linear infinite}
+.sl.s3 .deco .outb{animation:outb42 36s linear infinite,hub7f 48s linear infinite}
+.deco .spin{animation-duration:77.14s}
+.deco .sway{animation-duration:13.71s}
+.deco .pulse{animation-duration:2.91s}
+.deco .join{animation-duration:10.29s}
+.deco .hubspin{animation-duration:12s}
+.deco .c8{animation-duration:13.71s}
+.deco .c8c{animation-duration:13.71s}
+@media (prefers-reduced-motion:reduce){.deco .spin,.deco .sway,.deco .pulse,.deco .join,.deco .hubspin,.deco .c8,.deco .c8c,.sl.s3 .deco .inb,.sl.s3 .deco .outb{animation:none}.deco .join{opacity:.8}.sl.s3 .deco .inb,.sl.s3 .deco .outb{opacity:0}}
+/* 12-14 止める／再生のボタンと、マウスを乗せたら止まる（本人「足して」＝作業側の問い「丸3つの横に小さな「停止／再生」ボタンを足して、マウスを乗せたら止まるようにする？」への答え）。根拠＝W3C WCAG 2.2.2・WAI のカルーセルの手引き・Baymard（90_調査記録） */
+.dots{align-items:center}
+.dots .pp{box-sizing:content-box;width:12px;height:12px;padding:0;margin-left:8px;border:7px solid transparent;border-radius:50%;background:none;cursor:pointer;position:relative;color:#fff;opacity:.85}
+.dots .pp:hover{opacity:1}
+.dots .pp:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.dots .pp .ip{position:absolute;left:2px;top:1px;width:8px;height:10px;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box}
+.dots .pp .ir{display:none;position:absolute;left:3px;top:0;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid currentColor}
+.hero.paused .dots .pp .ip{display:none}
+.hero.paused .dots .pp .ir{display:block}
+.hero:focus-within *,.hero.paused *{animation-play-state:paused!important}
+/* 12-14 止めても背景の飾りは動かす（本人「とまっても、背景のデザインはうごかしてね」）。止まるのはスライドの切り替えと丸3つの光りだけ。
+   3枚目の行き来の点は、止まっている間は12秒ごとにくり返す（届く→出ていく）。再開したら、スライドの切り替えに合わせ直す（JS） */
+.hero:focus-within .deco *,.hero.paused .deco *{animation-play-state:running!important}
+.hero:focus-within .sl.s3 .deco .inb,.hero.paused .sl.s3 .deco .inb{animation:inbL 12s linear infinite!important}
+.hero:focus-within .sl.s3 .deco .outb,.hero.paused .sl.s3 .deco .outb{animation:outbL 12s linear infinite,hub7f 48s linear infinite!important}
+@keyframes inbL{0%{transform:translate(var(--dx),var(--dy));opacity:0}3%{transform:translate(var(--dx),var(--dy));opacity:.95}42%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:0}}
+@keyframes outbL{0%{transform:translate(0,0);opacity:0}45%{transform:translate(0,0);opacity:0}47%{transform:translate(0,0);opacity:.05}85%{opacity:.9}90%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero .deco *{animation:none!important}.sl.s3 .deco .inb,.sl.s3 .deco .outb{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero:focus-within .sl.s3 .deco .inb,.hero.paused .sl.s3 .deco .inb,.hero:focus-within .sl.s3 .deco .outb,.hero.paused .sl.s3 .deco .outb{animation:none!important;opacity:0}}
+/* 12-14 試し：1枚6秒（本人「この停止再開の機能は残して、一度６秒にしたらどうなるか見せて」）。12秒版の写し＝作業の一時の置き場の style_12s.css・make_site2_12s.py。
+   スライド 18秒で1巡。3枚目の行き来の点はスライドに合わせて縮む（届く 約2.4秒・出ていく 約2.4秒）。ほかの飾りの速さは今のまま */
+.sl{animation-duration:18s}.sl.s2{animation-delay:-12s}.sl.s3{animation-delay:-6s}
+.dots .dt{animation-duration:18s}.dots .f2{animation-delay:-12s}.dots .f3{animation-delay:-6s}
+.sl.s3 .deco .inb{animation:inb42 18s linear infinite}
+.sl.s3 .deco .outb{animation:outb42 18s linear infinite,hub7f 48s linear infinite}
+/* 12-14 3枚目＝行き来の点を3通りの道で（本人「動く●がたどる線が中へと外へがいつも同じ線だけなのではなくてほかの線もつかって」）。3枚目が出るたびに道が替わる（54秒で3通り）。止めている間は12秒ごとに道が替わる（36秒で3通り）。
+   模様全体（網・真ん中・近づく白い丸）を時計回り⇄反時計回りにゆっくり揺らす（±6度・20秒）。右上の虹の弧は角を中心に±3度・24秒（本人「本当にゆっくりでいいから、幾何学模様自体が回るように」「時計回り、反時計回りが揺れてる感じもいい」） */
+@keyframes inbS0{0%{transform:translate(var(--dx),var(--dy));opacity:0}0.41%{opacity:.95}4.76%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:0}}
+@keyframes outbS0{0%{transform:translate(0,0);opacity:0}4.59%{transform:translate(0,0);opacity:0}4.76%{opacity:.05}8.67%{opacity:.9}9.13%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes inbL0{0%{transform:translate(var(--dx),var(--dy));opacity:0}1.00%{opacity:.95}14.00%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:0}}
+@keyframes outbL0{0%{transform:translate(0,0);opacity:0}15.00%{transform:translate(0,0);opacity:0}15.67%{opacity:.05}28.33%{opacity:.9}30.00%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.sl.s3 .deco .inb.v0{animation:inbS0 54s linear infinite}
+.sl.s3 .deco .outb.v0{animation:outbS0 54s linear infinite,hub7f 48s linear infinite}
+.hero:focus-within .sl.s3 .deco .inb.v0,.hero.paused .sl.s3 .deco .inb.v0{animation:inbL0 36s linear infinite!important}
+.hero:focus-within .sl.s3 .deco .outb.v0,.hero.paused .sl.s3 .deco .outb.v0{animation:outbL0 36s linear infinite,hub7f 48s linear infinite!important}
+@keyframes inbS1{0%{transform:translate(var(--dx),var(--dy));opacity:0}33.33%{transform:translate(var(--dx),var(--dy));opacity:0}33.74%{opacity:.95}38.09%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:0}}
+@keyframes outbS1{0%{transform:translate(0,0);opacity:0}37.93%{transform:translate(0,0);opacity:0}38.09%{opacity:.05}42.00%{opacity:.9}42.46%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes inbL1{0%{transform:translate(var(--dx),var(--dy));opacity:0}33.33%{transform:translate(var(--dx),var(--dy));opacity:0}34.33%{opacity:.95}47.33%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:0}}
+@keyframes outbL1{0%{transform:translate(0,0);opacity:0}48.33%{transform:translate(0,0);opacity:0}49.00%{opacity:.05}61.67%{opacity:.9}63.33%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.sl.s3 .deco .inb.v1{animation:inbS1 54s linear infinite}
+.sl.s3 .deco .outb.v1{animation:outbS1 54s linear infinite,hub7f 48s linear infinite}
+.hero:focus-within .sl.s3 .deco .inb.v1,.hero.paused .sl.s3 .deco .inb.v1{animation:inbL1 36s linear infinite!important}
+.hero:focus-within .sl.s3 .deco .outb.v1,.hero.paused .sl.s3 .deco .outb.v1{animation:outbL1 36s linear infinite,hub7f 48s linear infinite!important}
+@keyframes inbS2{0%{transform:translate(var(--dx),var(--dy));opacity:0}66.67%{transform:translate(var(--dx),var(--dy));opacity:0}67.07%{opacity:.95}71.43%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:0}}
+@keyframes outbS2{0%{transform:translate(0,0);opacity:0}71.26%{transform:translate(0,0);opacity:0}71.43%{opacity:.05}75.33%{opacity:.9}75.80%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes inbL2{0%{transform:translate(var(--dx),var(--dy));opacity:0}66.67%{transform:translate(var(--dx),var(--dy));opacity:0}67.67%{opacity:.95}80.67%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:0}}
+@keyframes outbL2{0%{transform:translate(0,0);opacity:0}81.67%{transform:translate(0,0);opacity:0}82.33%{opacity:.05}95.00%{opacity:.9}96.67%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.sl.s3 .deco .inb.v2{animation:inbS2 54s linear infinite}
+.sl.s3 .deco .outb.v2{animation:outbS2 54s linear infinite,hub7f 48s linear infinite}
+.hero:focus-within .sl.s3 .deco .inb.v2,.hero.paused .sl.s3 .deco .inb.v2{animation:inbL2 36s linear infinite!important}
+.hero:focus-within .sl.s3 .deco .outb.v2,.hero.paused .sl.s3 .deco .outb.v2{animation:outbL2 36s linear infinite,hub7f 48s linear infinite!important}
+@keyframes sway6{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}@keyframes sway3{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.sl.s3 .deco .sway{animation:sway6 20s ease-in-out infinite alternate}.sl.s3 .deco .sway2{animation:sway3 24s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.hero .deco *{animation:none!important}.hero .sl.s3 .deco .inb,.hero .sl.s3 .deco .outb{opacity:0!important}}
+/* 12-14 1枚目：スライドが出るたびに数式が左から書かれていき、データの点が集まって式になる（JS が js-wr を付けたときだけ。動きを減らす設定では付かない＝式はそのまま見える） */
+.deco .dg{opacity:0}
+.deco.js-wr .wr{clip-path:inset(-60% 104% -60% -6%)}
+.deco.js-wr.wrt .wr{animation:wrIn 1s ease-out both}
+@keyframes wrIn{from{clip-path:inset(-60% 104% -60% -6%)}to{clip-path:inset(-60% -6% -60% -6%)}}
+.deco.js-wr.wrt .dg{animation:dgIn 1.1s ease-in both}
+@keyframes dgIn{0%{transform:translate(var(--dx),var(--dy));opacity:0}25%{opacity:.85}85%{opacity:.85}100%{transform:translate(0,0);opacity:0}}
+/* 12-14 3枚目：中から外へ出ていく点を、真ん中を出てすぐ見えるように（.05→.35 で出て、道の3割で .9。薄くから濃くは残す） */
+@keyframes outbS0b{0%{transform:translate(0,0);opacity:0}4.59%{transform:translate(0,0);opacity:0}4.76%{opacity:.35}6.07%{opacity:.9}8.67%{opacity:.9}9.13%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes outbS1b{0%{transform:translate(0,0);opacity:0}37.93%{transform:translate(0,0);opacity:0}38.09%{opacity:.35}39.40%{opacity:.9}42.00%{opacity:.9}42.46%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes outbS2b{0%{transform:translate(0,0);opacity:0}71.26%{transform:translate(0,0);opacity:0}71.43%{opacity:.35}72.74%{opacity:.9}75.33%{opacity:.9}75.80%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes outbL0b{0%{transform:translate(0,0);opacity:0}15.00%{transform:translate(0,0);opacity:0}15.67%{opacity:.35}19.97%{opacity:.9}28.33%{opacity:.9}30.00%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes outbL1b{0%{transform:translate(0,0);opacity:0}48.33%{transform:translate(0,0);opacity:0}49.00%{opacity:.35}53.30%{opacity:.9}61.67%{opacity:.9}63.33%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes outbL2b{0%{transform:translate(0,0);opacity:0}81.67%{transform:translate(0,0);opacity:0}82.33%{opacity:.35}86.63%{opacity:.9}95.00%{opacity:.9}96.67%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.sl.s3 .deco .outb.v0{animation:outbS0b 54s linear infinite,hub7f 48s linear infinite}
+.hero:focus-within .sl.s3 .deco .outb.v0,.hero.paused .sl.s3 .deco .outb.v0{animation:outbL0b 36s linear infinite,hub7f 48s linear infinite!important}
+.sl.s3 .deco .outb.v1{animation:outbS1b 54s linear infinite,hub7f 48s linear infinite}
+.hero:focus-within .sl.s3 .deco .outb.v1,.hero.paused .sl.s3 .deco .outb.v1{animation:outbL1b 36s linear infinite,hub7f 48s linear infinite!important}
+.sl.s3 .deco .outb.v2{animation:outbS2b 54s linear infinite,hub7f 48s linear infinite}
+.hero:focus-within .sl.s3 .deco .outb.v2,.hero.paused .sl.s3 .deco .outb.v2{animation:outbL2b 36s linear infinite,hub7f 48s linear infinite!important}
+@media (prefers-reduced-motion:reduce){.hero .deco *{animation:none!important}.hero .sl.s3 .deco .inb,.hero .sl.s3 .deco .outb{opacity:0!important}}
+/* 12-14 1枚目の数式は、切り出す形をやめて、ぼかしから澄みながら少し浮き上がって「ふわぁ～」と現れる（本人「数式のうごき、もっとふわぁ～っと」）。点もゆっくり漂って集まる */
+.deco.js-wr .wr{clip-path:none;opacity:0}
+.deco.js-wr.wrt .wr{animation:wrFu 1.8s cubic-bezier(.22,.61,.36,1) both}
+@keyframes wrFu{0%{opacity:0;transform:translateY(7px);filter:blur(3px)}65%{filter:blur(0)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+.deco.js-wr.wrt .dg{animation:dgFu 1.8s ease-in-out both}
+@keyframes dgFu{0%{transform:translate(var(--dx),var(--dy));opacity:0}30%{opacity:.7}80%{opacity:.6}100%{transform:translate(0,0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero .deco *{animation:none!important}.hero .deco .wr{opacity:1!important}.hero .sl.s3 .deco .inb,.hero .sl.s3 .deco .outb{opacity:0!important}}
+/* 12-14 1枚目の数式は、端をぼかした幕を左から右へ引いて、書いていくように出す（本人「下から出るんじゃなくて。左から右に書いてるように」）。浮き上がり（wrFu）はやめた */
+.deco .mr{transform:translateX(0)}
+.deco.js-wr .wr{opacity:1}
+.deco.js-wr.wrt .wr{animation:none}
+.deco.js-wr .wr0{mask:url(#mw0)}.deco.js-wr .wr1{mask:url(#mw1)}.deco.js-wr .wr2{mask:url(#mw2)}.deco.js-wr .wr3{mask:url(#mw3)}.deco.js-wr .wr4{mask:url(#mw4)}
+.deco.js-wr.wrt .mr{animation:mrW 2s cubic-bezier(.45,.05,.35,1) both}
+@keyframes mrW{from{transform:translateX(0)}to{transform:translateX(var(--L))}}
+@media (prefers-reduced-motion:reduce){.hero .deco *{animation:none!important}.hero .deco .wr{opacity:1!important}.hero .sl.s3 .deco .inb,.hero .sl.s3 .deco .outb{opacity:0!important}}
+/* 12-14 1枚目の数式を9つに（ホワイトボードにいっぱい書いてある形） */
+.deco.js-wr .wr5{mask:url(#mw5)}.deco.js-wr .wr6{mask:url(#mw6)}.deco.js-wr .wr7{mask:url(#mw7)}.deco.js-wr .wr8{mask:url(#mw8)}
+.deco.js-wr.wrt .mr{animation-duration:1.5s}
+/* 12-14 三宅先生に見せる用：全頁の淡い地・見出しの枠（いつも見える）・スライドの言葉の入れ替え・発表の著者 */
+body{background:#F4F7FA}
+.wave path{fill:#F4F7FA}
+.sec.alt{background:#EAF0F6;box-shadow:0 0 0 100vmax #EAF0F6}
+.gn a{border:1px solid #DCE5EE;border-radius:6px}
+.gn a:hover{border-color:#B9CDE0}
+.gn a.cur{border-color:var(--navy)}
+.gn a.cta{border:1.5px solid var(--navy);border-radius:6px}
+.gn a.lang{border:1.5px solid var(--teal);border-radius:6px}
+@media (max-width:1180px){ .gn a,.gn a.cta,.gn a.lang{border-radius:8px} }
+.sl.s1 .h1,.sl.s2 .h1,.sl.s3 .h1{letter-spacing:.08em}
+.talks .au{grid-column:2;font-size:12.5px;color:var(--muted)}
+@media (max-width:640px){ .talks .au{grid-column:1} }
+/* 12-14 English は枠なしの文字＋下線・少し開けて右端に（本人「ほかのサイトの日本語/English とかでアンダーバーがついてるイメージ」） */
+.gn a.lang{border:none;background:none;border-radius:0;color:var(--teal);font-size:12.5px;letter-spacing:.06em;padding:5px 0;margin-left:12px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.gn a.lang:hover{background:none;color:var(--navy);text-decoration-thickness:2px}
+.gn a.lang.cur{background:none;color:var(--navy);font-weight:700}
+@media (max-width:1180px){ .gn a.lang{border:none;margin:10px 0 0;padding:8px 2px;font-size:14px} }
+/* 12-14 お問い合わせもほかの見出しと同じ形に（本人「お問い合わせだけ枠線がある。修正して。ほかのヘッダーと合わせて」） */
+.gn a.cta{border:1px solid #DCE5EE;border-radius:6px;color:#33475b;padding:7px 7px;margin-left:0;font-weight:inherit}
+.gn a.cta:hover{background:#eaf2f8;color:var(--navy);border-color:#B9CDE0}
+.gn a.cta.cur{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (max-width:1180px){ .gn a.cta{margin:0;font-size:15px;padding:7px 7px;border-radius:8px} }
+/* 12-14 スライドの順を「インクルーシブ保険学 → FSW → 保険包摂」に（本人「1枚目：インクルーシブ保険学／2枚目：ファイナンシャル・ソーシャルワーク／3枚目：保険包摂の実現」→「全部組みなおして」）。s2＝保険包摂を3番目、s3＝FSW を2番目。FSW の玉の時間差（html の -12s）と JS の表もそろえた */
+.sl.s2{animation-delay:-6s}.sl.s3{animation-delay:-12s}
+.dots .f2{animation-delay:-6s}.dots .f3{animation-delay:-12s}
+/* 12-15 行の終わりに1字〜数字だけ落ちる行を防ぐ（本人「text-wrapもやって」）。本文の段落・箇条・引用に */
+p,li,dd,blockquote{text-wrap:pretty;word-break:auto-phrase}
+/* 12-15 研究マップ：幅 900 以下は1列に（202行目の2列の決まりが、168行目の1列の決まりを上書きして、スマホで右の枠が細い列に押し込まれていた） */
+@media (max-width:900px){ .rmap{grid-template-columns:1fr} .rmap-side{border-left:none;padding-left:0;border-top:2px solid var(--line);padding-top:12px} }
+/* 12-15 研究参加・共同研究のアイコンの枠＝点線をやめて細い実線に（本人「アイコンの枠線は点線ではなく実線にして、細くていい」） */
+.rmap-side .sic{border:1px solid var(--c)}
+/* 12-15 原点を控えめな枠に（本人「なんかもちょっと控えめだけど、でも枠にするとか、スマートなデザインにして」）＝白い地・細い枠・左に紺の細い線 */
+.origin{background:#fff;border:1px solid #DCE5EE;border-left:3px solid var(--navy);border-radius:10px;padding:14px 20px;margin:18px 0 8px;line-height:1.9;box-shadow:0 1px 6px rgba(18,53,91,.04)}
+/* 12-15 2枚の欄＝「わたしたちは」の段を出典の下に（本人「うつして」）。出典との間を少しあける */
+.def p.our{margin-top:14px}
+/* 12-15 トップのラボ概要：保険包摂の箱を2枚の欄のあと（最後）へ・原点をまとめた・紺のべた塗りをやめて白い地＋上に紺の線（本人「順番逆でしょ　めざす先は最後じゃない？あと、いろがどぎつい」「TOPのスライドとあわせよう　だからめざす先、とかいらない」） */
+.goal{background:#fff;color:#33475b;border:1px solid #DCE5EE;border-top:4px solid var(--navy);border-radius:12px;padding:18px 22px;margin:18px 0 6px;box-shadow:0 2px 10px rgba(18,53,91,.05)}
+.goal small{color:var(--navy)}.goal b{color:var(--navy)}.goal p{color:#33475b}
+.goal .org{margin-top:14px;padding-top:12px;border-top:1px solid #E3EAF1;color:#5b6b7b;font-size:14.5px;line-height:1.9}
+/* 12-15 トップのラボ概要＝3つの欄（スライドと同じ3つ・それぞれにスライドの言葉）＋下にまとめの2行（MVV）（本人「～わたしの愛をカタチに～／～人にほけんにつなぐ～／～ほけんの未来を虹色に～をそれぞれの枠にいれて3つの枠にして／一番したにさらっとそれらをまとめる形で」） */
+.defs{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.defs{grid-template-columns:1fr}}
+.def .msg{font-size:15px;font-weight:700;color:var(--c);margin:-2px 0 10px;letter-spacing:.04em}
+.mvv{margin:22px auto 6px;max-width:880px;text-align:center;font-size:14.5px;line-height:2;color:#5b6b7b;padding-top:14px;border-top:1px solid #DCE5EE}
+.mvv b{color:var(--navy)}
+.def b{word-break:auto-phrase;text-wrap:balance}
+/* 12-15 保険包摂の欄を下に横長で（本人「保険包摂を下にして横長にしたら？」）＝上は2枚並び・保険包摂は全幅 */
+.defs{grid-template-columns:1fr 1fr}
+@media(max-width:1000px){.defs{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.defs{grid-template-columns:1fr}}
+.defs .def.wide{grid-column:1/-1}
+/* 12-15 2つの研究の欄＝デザイン B（細い線＋札 OUR APPROACH）。保険包摂＝研究の枠ではなく2つの研究で実現する先（本人「保険包摂は研究プロジェクトの枠じゃないからね、2つの研究で実現する先」）＝2枚から線が集まる矢印＋淡い帯（区画の色違い #EAF0F6）・中央そろえ */
+.def p.our{margin-top:16px;padding-top:14px;border-top:1px solid #E3EAF1;color:var(--navy);font-weight:600}
+.def p.our::before{content:"OUR APPROACH";display:block;font-size:11px;letter-spacing:.16em;color:var(--c);font-weight:700;margin-bottom:4px}
+.defs .conv{grid-column:1/-1;display:flex;justify-content:center;margin:-10px 0 -12px}
+.defs .conv svg{max-width:52%;height:auto}
+.defs .def.goal2{background:#EAF0F6;border:none;border-radius:14px;text-align:center;padding:22px 28px;box-shadow:none}
+.defs .def.goal2 b{font-size:22px}
+.defs .def.goal2 p{max-width:780px;margin-left:auto;margin-right:auto}
+@media(max-width:760px){.defs .conv{display:none}}
+/* 12-15 保険包摂の欄も2枚と同じ形（定義＋引用＋出典＋OUR APPROACH）に＝左そろえ・見出しの大きさを2枚とそろえる。淡い地はそのまま（行き着く先の目印） */
+.defs .def.goal2{text-align:left}.defs .def.goal2 b{font-size:19px}.defs .def.goal2 p{max-width:none}
+/* 12-15 一番下のまとめは左詰めの文だけ（本人「最後のところは左詰めの文章だけでいいよ」）＝ふつうの段落と同じ見た目 */
+.mvv{margin:18px 0 6px;max-width:none;text-align:left;font-size:inherit;line-height:inherit;color:inherit;padding-top:0;border-top:none}
+.nw{white-space:nowrap}
+/* 12-15 トップのラボ概要＝書き出しと締めを淡い地の箱で対に（本人「デザインとしての回収」→「B にする」）。白い3つの欄を2つの淡い箱ではさむ */
+.opn,.mvv{background:#EAF0F6;border-radius:12px;padding:16px 22px;margin:16px 0;line-height:1.9;color:#33475b;text-align:left;border-top:none}
+/* 12-15 スライドの1行目と2行目を入れ替え（本人「入れ替えて。ただし見栄えをデザインセンスでよくよくみて」）＝大きい字＝言葉の名前／2行目＝～スライドの言葉～（頭の棒は取った＝～～ではさまれているので要らない）／英語はそのまま */
+.hero .h1{text-wrap:balance}
+.hero .d{border-left:none;padding-left:0;font-size:19px;font-weight:500;letter-spacing:.06em;opacity:.92;margin:0 0 12px}
+.sl.s3 .h1{font-size:34px;letter-spacing:.03em}
+@media (max-width:640px){ .hero .d{font-size:14px;padding-left:0} .sl.s3 .h1{font-size:22px;letter-spacing:.02em} }
+/* 12-15 お知らせのピン留め（本人「再同意はTOPもここもしばらく一番上に固定ね（ピン留め）」）＝淡い灰青の地・小さい紺の画鋲 */
+.news li.pin{background:#EAF0F6;border-radius:8px;border-bottom-color:transparent;padding-left:10px;padding-right:10px;margin-bottom:4px}
+.news .pinm{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;color:var(--navy)}
+.news li.pin{margin-left:-6px;margin-right:-6px}
+/* 12-15 お知らせの頁の年の行（本人「2026年　という太字の行を一列はさんでもいいかもね」）＝太字・紺・下に紺の細い線 */
+.news li.yr{display:block;padding:20px 4px 6px;border-bottom:2px solid var(--navy)}
+.news li.yr b{font-size:17px;font-weight:700;color:var(--navy);letter-spacing:.04em}
+/* 12-15 研究マップの輪の外の学問の名前（本人「…をテキストで研究マップの円のあたりにちりばめる」）＝文字だけ・くすんだ紺 */
+.map .fld{font-size:15px;font-weight:700;fill:#7f93a8;letter-spacing:.06em}
+.sp-fld{grid-column:1/-1;text-align:center;font-size:12.5px;font-weight:700;color:#7f93a8;letter-spacing:.04em;line-height:1.8;margin:0 0 6px}
+/* 12-15 学問を3つの短い語にしたので少し大きく */
+.map .fld{font-size:17px;letter-spacing:.12em}
+/* 12-15 カードの関連の学問（本人「キーワードみたいな感じ」）＝一行の下に細い線を引いて、くすんだ紺の太字（研究マップの学問の文字と同じ色） */
+.pc .pkw{display:block;margin-top:10px;padding-top:8px;border-top:1px solid #E3EAF1;font-size:12px;font-weight:700;color:#7f93a8;letter-spacing:.04em;line-height:1.6}
+/* 12-15 学問の行を3枚で同じ高さに（カードの下にそろえる）・一行の説明は語の途中で折らない */
+.pc:has(.pkw){display:flex;flex-direction:column}
+.pc:has(.pkw) .pst{align-self:flex-start}
+.pc:has(.pkw) .pl{margin-bottom:10px}
+.pc .pkw{margin-top:auto}
+.pc .pl{word-break:auto-phrase;text-wrap:pretty}
+/* 12-15 関連領域：の頭（本人「あたまに関連領域：とかいれて」）＝少し細く */
+.pc .pkw .pkh{font-weight:500;letter-spacing:.02em}
+/* 12-15 研究プロジェクトの頁の一番上の小さいカード（本人「文言なしの縮小バージョンでもいいから」）＝トップのカードと同じ色の上の帯・アイコンと題だけ */
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 20px}
+.minis a{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:8px;padding:10px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 6px rgba(18,53,91,.06);transition:background .15s}
+.minis a:hover{background:#F4F8FB}
+.minis .mi{color:var(--c);flex:none;display:flex}
+.minis b{font-size:14px;line-height:1.45;word-break:auto-phrase;text-wrap:balance}
+@media(max-width:760px){.minis{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.minis{grid-template-columns:1fr}}
+.pj{scroll-margin-top:90px}
+/* 12-15 本人「リサーチマップの注釈はちょっと控えめに」＝小さい字・くすんだ色 */
+.note.rmn{font-size:12px;color:#8a9aab;margin:-8px 0 18px}
+/* 12-15 小さいカードを2つの組に（本人「進行中と研究参加・共同研究・その他は区分けして。カードはもうすこしはばがあってもいい」）＝組の小さい見出し・カードをひと回り大きく */
+.minig{margin:6px 0 22px}
+.minih{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:12px 0 6px}
+.minig .minis{margin:0;gap:12px}
+.minis a{padding:16px 18px;gap:12px;min-height:64px}
+.minis b{font-size:15px}
+.minis+.minih{margin-top:22px}
+/* 12-15 本人「説明文、薄い背景の枠でかこって」＝各プロジェクトの説明文を淡い灰青の地に */
+.pj .pjd{background:#EEF3F8;border-radius:10px;padding:12px 16px;margin:12px 0 6px;color:#33475b;line-height:1.85}
+/* 12-15 本人「段組みそろえて。日付の下にアイコンを」＝左の欄の日付の下に札 */
+.talks .dtag{display:block;margin-top:5px}
+.talks .dtag .tag{margin-right:0}
+/* 12-15 説明文の枠の中の控えめなバナー（KAKEN へ。本人「枠の中にKAKENのリンクをもう少しわかりやすく。控えめなバナー形式にして」） */
+.pjd .kb{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;margin-top:10px;padding:7px 12px;background:#fff;border:1px solid #D6E0EA;border-radius:8px;text-decoration:none;color:#33475b;font-size:13px;line-height:1.5;transition:border-color .15s}
+.pjd .kb b{flex:none;font-size:11.5px;letter-spacing:.1em;color:#fff;background:var(--navy);border-radius:4px;padding:1px 7px}
+.pjd .kb i{font-style:normal;color:var(--teal);font-weight:700}
+.pjd .kb:hover{border-color:var(--teal)}
+/* 12-15 プロジェクトの札を横に並べる（本人「３つ　よこならびでいいんじゃない？　複数あるのはほかも」） */
+.talks .chips{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 6px;justify-self:start}
+.talks .chips .chip{grid-column:auto}
+@media (max-width:640px){ .talks .chips{grid-column:1} }
+/* 12-15 研究実績の頁の小さい注（複数のプロジェクトにまたがる研究実績） */
+.note.mpn{font-size:12px;color:#8a9aab;margin:-6px 0 14px}
+/* 12-15 その他の研究・発表の頁の名前（小さい字で次の行に） */
+.olist .oau{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+/* 12-15 地域と男女共同参画のカードを足して4枚（本人「地域と男女共同参画と、その他のカードを作ったほうがいいんじゃない？」） */
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.cards.c4{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.cards.c4{grid-template-columns:1fr}}
+.minis.m4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.minis.m4{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.minis.m4{grid-template-columns:1fr}}
+.pgrp{scroll-margin-top:90px}
+/* 12-15 年別の項目（論文・学会発表・メディア・社会貢献）を区画に＝プロジェクト別の組と同じ左の線＋項目ごとの淡い地・見出しを大きく（本人「…もう少し大きめに。…背景を項目ごとでかえてもいい」「プロジェクト別は横に線があるからわかったんだわ」） */
+.catsec{border-left:5px solid var(--cc);background:var(--cb);border-radius:0 12px 12px 0;padding:14px 22px 10px 20px;margin:26px 0}
+.cs-pap{--cc:#12355B;--cb:#EEF3F9}
+.cs-tlk{--cc:#1C8C8C;--cb:#EDF6F5}
+.cs-med{--cc:#B07A1A;--cb:#FBF6EC}
+.cs-soc{--cc:#B04A78;--cb:#FAF0F5}
+.catsh{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:var(--navy);margin:2px 0 4px;letter-spacing:.04em}
+.catsh .cic{color:var(--cc);display:flex}
+.catsh .cic svg{width:26px;height:26px}
+@media (max-width:640px){ .catsec{padding:12px 12px 8px 14px} .catsh{font-size:18px} }
+/* 12-15 本人「線の色には気を付けて」＝項目の線と図標は研究プロジェクトの色（紺・青・ティール・紫・黄土・ピンク）を使わない＝くすんだ灰の系統で、地も灰に近い淡い色 */
+.cs-pap{--cc:#7A8899;--cb:#EFF2F6}
+.cs-tlk{--cc:#8C8AA3;--cb:#F2F1F6}
+.cs-med{--cc:#A39882;--cb:#F6F4EF}
+.cs-soc{--cc:#8A9C8F;--cb:#F1F5F2}
+/* 12-15 本人「年別は背景色入って見やすくなった。プロジェクト別もそうして」＝プロジェクト別の組も、年別の区画と同じ形（左の線＋淡い地＋大きい見出し）。地は各プロジェクトの色をごく淡く */
+.pgrp{background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:0 12px 12px 0;padding:14px 22px 10px 20px;margin:26px 0}
+.pgrp .gh2{font-size:20px;font-weight:700;gap:10px;margin:2px 0 4px;letter-spacing:.04em}
+@media (max-width:640px){ .pgrp{padding:12px 12px 8px 14px} .pgrp .gh2{font-size:18px} }
+/* 12-15 本人「この頁も背景色つけて。カードも詳細も」＝研究プロジェクトの頁（と同じ作りの研究参加の頁）の小さいカード・カード・各プロジェクトの組に、各プロジェクトの色をごく淡く敷く。説明の枠は白に近くして浮かせる */
+.minis a{background:color-mix(in srgb,var(--c) 7%,#fff)}
+.minis a:hover{background:color-mix(in srgb,var(--c) 13%,#fff)}
+.cards.tint .pc{background:color-mix(in srgb,var(--c) 7%,#fff)}
+.pj{background:color-mix(in srgb,var(--c) 6%,#fff)}
+.pj .pjd{background:rgba(255,255,255,.78)}
+/* 12-15 本人「ここも背景色あってもいいかも」＝トップのラボ概要の3つの欄（インクルーシブ保険学・FSW・保険包摂）に、各欄の色をごく淡く。引用の箱と OUR APPROACH の線は白に近く */
+.defs .def{background:color-mix(in srgb,var(--c) 6%,#fff)}
+.defs .def blockquote{background:rgba(255,255,255,.78)}
+.defs .def p.our{border-top-color:color-mix(in srgb,var(--c) 18%,#fff)}
+/* 12-15 授業の枠の図標（分野の図標。研究プロジェクトの図標とは別）＝各枠の色で左上に */
+.area .ari{display:flex;color:var(--c);margin:0 0 6px}
+.area .ari{gap:8px}
+/* 12-15 研究プロジェクトの図標をつながりの文の下に＝上に少し間 */
+.area .ln+.aic{margin:10px 0 0}
+/* 12-15 メンバーの所属の下の研究に関する連絡先と小さい注意 */
+.affg .ctc{margin:14px 0 0;font-size:14.5px;color:var(--ink)}
+.affg .ctn{margin:2px 0 0;font-size:12px;color:#8a9aab}
+
+.olist .lnote{color:var(--muted);font-size:13px;margin-left:6px}
+
+/* 12-15 本人「マウスオーバー（意図せず載ってる場合）だけの時は、切り替わるようにして」＝.hero:hover で止める指定を外した（HP 台帳 273）。●・止めるボタン・キーボードで中に入ったとき（:focus-within）は止まる */
+
+/* 12-15 ヘッダーの案（HP 台帳 276）＝A＝研究の4つを色でくくる（三宅先生の案）／B＝「研究」の枠の中に短い名前（本人の追加案） */
+.gn .ngA,.gn .ngB{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:9px}
+.gn .ngA{background:#F4F7FB;border:1px solid #DCE5EE}
+.gn .ngA a{background:transparent;border-color:transparent;color:#33475b}
+.gn .ngA a:hover{background:#fff;border-color:#DCE5EE;color:var(--navy)}
+.gn .ngA a.cur,.gn .ngB a.cur{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gn .ngB{border:1.5px solid #9FB6CE;background:#fff;padding:3px 4px 3px 3px}
+.gn .ngB .ngh{font-size:11.5px;font-weight:700;color:#12355B;background:#E3ECF6;padding:4px 9px;border-radius:6px;letter-spacing:.1em;margin-right:2px}
+.gn .ngB a{border-color:transparent}
+@media (max-width:1180px){ .gn .ngA,.gn .ngB{display:flex;flex-direction:column;align-items:stretch;padding:6px;margin:6px 0} .gn .ngB .ngh{align-self:flex-start;margin:0 0 4px} }
+/* 12-15 研究プロジェクトの頁の関連領域の案（HP 台帳 277）＝1＝説明文の最後／2＝枠の右側 */
+.pj .pjd .pjkw{display:block;margin-top:10px;padding-top:8px;border-top:1px solid #D9E3EC;font-size:12.5px;font-weight:700;color:#7f93a8;letter-spacing:.04em}
+.pj .pjd .pjkw .pkh{font-weight:500}
+.pjh .pjkw2{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;max-width:48%}
+.pjh .pjkw2 .pkh{font-size:11.5px;color:#7f93a8;font-weight:500;letter-spacing:.04em;margin-right:2px}
+.pjh .pjkw2 .k{font-size:12px;font-weight:700;color:#5d7186;background:#fff;border:1px solid #D3DEE9;border-radius:999px;padding:2px 10px}
+@media (max-width:640px){ .pjh{flex-wrap:wrap} .pjh .pjkw2{margin-left:0;max-width:none;justify-content:flex-start;width:100%} }
+
+/* 12-15 本人「②でいちどあててみて」（HP 台帳 281）＝ヘッダーの色を全部抜く（ボタンの枠の線なし・くくりは線だけ・今いる頁は紺の太字とティールの下線） */
+.gn .ngA{background:transparent;border-color:#C9D6E3}
+/* 12-15 本人「TOP　お知らせ　教 育　メンバー　も最初から枠線でくくっておいて　そして選んだら今はしただけについてる枠線が全体になって文字が太字になるようにしてみて」（HP 台帳 282）＝ボタンの枠線は戻し、今いる頁はティールの枠線（全体）と太字 */
+.gn a.cur:not(.lang),.gn .ngA a.cur{background:transparent;color:var(--navy);border-color:var(--teal);font-weight:700;box-shadow:inset 0 0 0 1px var(--teal)}
+
+/* 12-15 本人「全部のリンクバナーに最初から薄く色をつけて」（HP 台帳 283）＝ヘッダーのボタン（研究の4つも）に淡い地。今いる頁は白地＋ティールの枠線＋太字のまま */
+.gn > a:not(.lang),.gn .ngA a{background:#EEF3F8;border-color:#DCE5EE}
+.gn > a:not(.lang):not(.cur):hover,.gn .ngA a:not(.cur):hover{background:#E1EAF3;border-color:#B9CDE0;color:var(--navy)}
+
+/* 12-15 本人「最初の三宅先生のアドバイスのとおり、色を分けてね」（HP 台帳 284）＝研究の4つは淡い青・TOP・お知らせ・教 育・メンバーは淡い灰色 */
+/* 12-15 本人「濃淡でわけるのではなく、色をかえて」（HP 台帳 285）＝ラボの土台の2色で分ける＝研究の4つ＝濃紺の系統の淡い青／ほか＝ティールの系統の淡い緑青（refs/色の決まり.md §2） */
+.gn > a:not(.lang){background:#E3F4F1;border-color:#BFE3DD}
+.gn > a:not(.lang):not(.cur):hover{background:#D2EDE8;border-color:#9FD3CA;color:var(--navy)}
+.gn .ngA{border-color:#B8CBE0}
+.gn .ngA a{background:#E4EDF7;border-color:#C9D9EA}
+.gn .ngA a:not(.cur):hover{background:#D6E4F2;border-color:#A9C1DB;color:var(--navy)}
+
+/* 12-15 本人「全然色の違いが判らんwwww」（HP 台帳 286）＝地を少し濃く・字の色も分ける（研究＝瑠璃の濃い色の字／ほか＝ティールの濃い色の字） */
+.gn > a:not(.lang){background:#D3F1EA;border-color:#84CDBF;color:#0F5C66}
+.gn > a:not(.lang):not(.cur):hover{background:#BEE8DF;border-color:#5FBCAB;color:#0F5C66}
+.gn .ngA{border-color:#9DBCE6}
+.gn .ngA a{background:#D8E6F8;border-color:#9DBCE6;color:#1B3F8B}
+.gn .ngA a:not(.cur):hover{background:#C3D8F4;border-color:#7FA8EA;color:#1B3F8B}
+
+/* 12-15 本人「①で全体的に薄めに　青も」（HP 台帳 287）＝研究の4つ＝淡い青（瑠璃の字）／TOP・お知らせ・教 育・メンバー＝淡い山吹（砂色・山吹の濃い字）。どちらも一段淡く */
+.gn > a:not(.lang){background:#FAF3E4;border-color:#EBD8AE;color:#7A4A10}
+.gn > a:not(.lang):not(.cur):hover{background:#F4E6C9;border-color:#DDBF80;color:#7A4A10}
+.gn .ngA{border-color:#B9CFEE}
+.gn .ngA a{background:#E8F0FA;border-color:#C2D6F0;color:#1B3F8B}
+.gn .ngA a:not(.cur):hover{background:#D8E6F8;border-color:#9DBCE6;color:#1B3F8B}
+
+/* 12-15 教育の頁（HP 台帳 289）＝学校別の前に置いた書き出しの上の空き */
+.lead.edu2{margin-top:26px}
+
+/* 12-15 本人「ここ、項目と内容を見やすいように字下げして。表形式に」「行間も詰めて」（HP 台帳 302）＝研究説明書の 1. の連絡先の表 */
+.doc table.ct{min-width:0;margin:6px 0 10px}
+.doc table.ct th,.doc table.ct td{line-height:1.55;padding:6px 12px}
+.doc table.ct th{width:7.5em}
+/* 12-15 本人「小吹と中井先生の区別もわかりやすいように」（HP 台帳 302）＝研究者と指導教員の2つの表・間を空ける・氏名の行は太字と淡い地 */
+.doc .ctw + .ctw{margin-top:14px}
+.doc table.ct tr.ctnm td{font-weight:700;color:var(--navy);background:#F4F7FB}
+/* 12-15 本人「字下げして…協会内」（HP 台帳 303）＝住所の続きの行を「住所：」の分だけ下げる */
+.doc table.ct .ctind{display:inline-block;padding-left:3em}
+/* 12-15 本人「僕と中井先生が別表となるようにして」（HP 台帳 304）＝表ごとに見出し（研究者／指導教員）・間を広く */
+.doc .ctw + .ctw{margin-top:22px}
+.doc .ctw .ctcap{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.06em}
+/* 12-15 本人「もう少し上下の間隔つめて」（HP 台帳 306）＝研究者と指導教員の表の間 */
+.doc table.ct{margin:4px 0 4px}
+.doc .ctw + .ctw{margin-top:12px}
+/* 12-15 本人「ここまとめて、見やすく」（HP 台帳 307）＝研究説明書の 12. の倫理委員会の連絡先を1つの枠に */
+.doc .ctbox{border:1px solid var(--line);border-left:4px solid #C2D6F0;background:#fff;border-radius:6px;padding:8px 14px;line-height:1.6;font-size:14.5px;margin:6px 0 12px}
+/* 12-15 本人「ここも見栄えよくして」（HP 台帳 308）＝研究参加者の頁のお問い合わせの表 */
+table.ct.qa{min-width:0;margin:6px 0 12px}
+table.ct.qa th,table.ct.qa td{line-height:1.6;padding:8px 14px}
+table.ct.qa th{width:7.5em}
+table.ct.qa b{color:var(--navy)}
+table.ct.qa .qn{font-size:12.5px;color:var(--muted)}
+/* 12-15 本人「白抜きにして目立たせる必要ははない。見やすさのみ。このままの感じで枠と白背景だけなしにして」（HP 台帳 309） */
+.doc .ctbox{border:none;background:transparent;border-radius:0}
+
+/* 12-15 研究に関する情報公開（HP 台帳 312）＝研究ごとに1つの塊（番号・題・対象・研究者・研究期間・倫理審査・いまの状況・研究成果） */
+.disc{background:#fff;border:1px solid var(--line);border-left:6px solid #9DBCE6;border-radius:10px;padding:16px 20px 12px;margin:16px 0}
+.disc .dh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.disc .dno{font-weight:700;color:#1B3F8B;background:#E8F0FA;border:1px solid #C2D6F0;border-radius:6px;padding:1px 10px;font-size:13px;letter-spacing:.06em}
+.disc .dwho{font-size:13px;color:var(--muted)}
+.disc .dti{margin:8px 0 10px;font-size:17px;line-height:1.6}
+.disc .dgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin:0;border-top:1px solid var(--line)}
+.disc .dr{display:grid;grid-template-columns:6.5em 1fr;gap:8px;border-bottom:1px solid var(--line);padding:7px 0}
+.disc .dr:nth-child(3){grid-column:1 / -1}
+.disc dt{color:var(--navy);font-weight:700;font-size:13.5px}
+.disc dd{margin:0;font-size:14.5px;line-height:1.6}
+.disc .dnone{color:var(--muted);font-size:13px}
+.disc .dmore{margin:10px 0 0;text-align:right;font-size:14px}
+@media (max-width:640px){ .disc .dgrid{grid-template-columns:1fr} }
+/* 12-15 研究参加者の頁の番号と一覧へ戻るリンク（HP 台帳 313） */
+.sback{margin:0 0 6px;font-size:13.5px}
+.sthd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.sthd .dno{font-weight:700;color:#1B3F8B;background:#E8F0FA;border:1px solid #C2D6F0;border-radius:6px;padding:1px 10px;font-size:13px;letter-spacing:.06em}
+.sthd .dwho{font-size:13.5px;color:var(--muted)}
+/* 12-15 本人「これなら、全項目を1行でなので5行」（HP 台帳 315）＝欄を1列に（1項目1行） */
+.disc .dgrid{grid-template-columns:1fr}
+/* 12-15 研究参加者の頁のいまの状況を2行に（HP 台帳 318） */
+.status .stl{display:inline-block;vertical-align:top;margin-left:1em;line-height:1.7}
+/* 12-15 研究参加者の頁＝番号の札を「この研究について」の右に（HP 台帳 322） */
+.sth3{display:flex;align-items:center;gap:12px}
+.sth3 .dno{font-weight:700;color:#1B3F8B;background:#E8F0FA;border:1px solid #C2D6F0;border-radius:6px;padding:1px 10px;font-size:13px;letter-spacing:.06em}
+.tw + .status{margin-top:12px}
+/* 12-15 本人「改行がださい」（HP 台帳 325）＝情報公開の塊の題の副題を次の行に */
+.disc .dti .dsubt{display:block;font-size:15px;margin-top:2px}
+/* 12-15 本人「研究課題名の表も同じように改行して」（HP 台帳 326） */
+td .dsubt{display:block}
+/* 12-15 本人「サイトマップ　全部テキストのリンクでいい　ツリー…太字とかで」（HP 台帳 327） */
+.sm a{color:#1a5a9a;text-decoration:underline;text-underline-offset:3px}
+.sm .smt{font-weight:700;font-size:15.5px}
+.sm ul{list-style:none;border-left:1px solid #C9D6E3;padding-left:14px;margin:6px 0 0 6px}
+.sm ul li{margin:4px 0}
+/* 12-15 本人「カテゴリ内では行間を詰めて」（HP 台帳 330）＝リンク集の各組の中の行の間 */
+.olist.lk li{padding:4px 2px;line-height:1.6}
+/* 12-15 点検（HP 台帳 346）＝スマホで研究参加・共同研究の頁のバナーが横にはみ出した（25px）→ 字を折り返せるように */
+.pjd .kb{box-sizing:border-box}
+.pjd .kb span{min-width:0;word-break:normal;overflow-wrap:anywhere}
