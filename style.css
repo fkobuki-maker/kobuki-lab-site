@@ -907,3 +907,6 @@ td .dsubt{display:block}
 /* 12-15 点検（HP 台帳 346）＝スマホで研究参加・共同研究の頁のバナーが横にはみ出した（25px）→ 字を折り返せるように */
 .pjd .kb{box-sizing:border-box}
 .pjd .kb span{min-width:0;word-break:normal;overflow-wrap:anywhere}
+/* トップの「お知らせの一覧へ →」は紺の字と矢印だけ（HP台帳 356・2026-12-15） */
+.more.txt a{display:inline;padding:0;background:none;box-shadow:none;border-radius:0;color:var(--navy) !important;font-weight:600;font-size:14px}
+.more.txt a:hover{background:none;color:var(--teal) !important;text-decoration:underline !important}
